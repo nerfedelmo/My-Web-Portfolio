@@ -24,9 +24,7 @@ export default function App() {
           </FadeIn>
         </section>
         <section id="projects" className="w-full bg-slate-100/70 dark:bg-[#070b14] border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-250">
-          <FadeIn>
-            <Projects />
-          </FadeIn>
+          <Projects />
         </section>
         <section id="activities" className="w-full bg-white dark:bg-[#0c111d] border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-250">
           <FadeIn>

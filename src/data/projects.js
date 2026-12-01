@@ -23,6 +23,25 @@ export const projects = [
     ],
   },
   {
+    title: "Home SIEM & Detection Lab",
+    description:
+      "Multi-VM VMware Workstation security lab connecting an Ubuntu Splunk Enterprise server, a Windows 10 endpoint (Sysmon + Splunk Universal Forwarder), and a Kali Linux attacker machine. Simulated Hydra/SMB brute-force attacks and built EventCode=4625 detection alerts across winlog and sysmon indexes.",
+    stack: "Splunk Enterprise | Sysmon | VMware Workstation | Kali Linux",
+    tags: ["Splunk", "Sysmon", "VMware", "Kali Linux", "Threat Detection", "MITRE T1110"],
+    githubUrl: null,
+    liveUrl: null,
+    statusLabel: "VMware Local Lab",
+    isCarousel: true,
+    carouselImages: [
+      "/images/siem-lab/1-splunk-ubuntu-server.png",
+      "/images/siem-lab/2-kali-hydra-smb-attack.jpg",
+      "/images/siem-lab/3-splunk-eventcode-4625.jpg",
+      "/images/siem-lab/4-splunk-logon-stats.png",
+      "/images/siem-lab/5-splunk-soc-alert-setup.png",
+      "/images/siem-lab/6-splunk-alert-triggered.jpg",
+    ],
+  },
+  {
     title: "EV Population Analysis",
     description:
       "Enterprise Data Analytics pipeline that cleaned and transformed over 280,000 electric vehicle records into an optimized Snowflake schema, paired with an interactive Power BI business intelligence dashboard.",
