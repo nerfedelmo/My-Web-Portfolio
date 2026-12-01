@@ -271,8 +271,8 @@ export default function Projects() {
       {/* Desktop (lg+): Sticky Left Details + Scrolling Right Showcase */}
       <div className="hidden lg:flex items-start gap-8 xl:gap-12">
         {/* Left Sticky Column */}
-        <div className="w-[32%] xl:w-[33%] shrink-0 sticky top-28">
-          <div key={activeIndex} className="animate-in fade-in duration-300">
+        <div className="w-[32%] xl:w-[33%] shrink-0 sticky top-24">
+          <div key={activeIndex} className="project-swap-in">
             <h3 className="text-2xl xl:text-3xl font-black text-slate-900 dark:text-white leading-tight">
               {activeProject.title}
             </h3>
@@ -283,8 +283,8 @@ export default function Projects() {
             </p>
 
             {/* Stack Metadata */}
-            <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">
+            <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
                 Tech Stack
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -300,7 +300,7 @@ export default function Projects() {
             </div>
 
             {/* Actions */}
-            <div className="mt-6">
+            <div className="mt-5">
               <ProjectActions
                 githubUrl={activeProject.githubUrl}
                 liveUrl={activeProject.liveUrl}
@@ -309,29 +309,45 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* Scroll Progress Indicator */}
-          <div className="mt-8 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              {projects.map((proj, idx) => (
-                <button
-                  key={proj.title}
-                  type="button"
-                  onClick={() => scrollToProject(idx)}
-                  aria-label={`Jump to ${proj.title}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeIndex
-                      ? "w-8 bg-cyan-600 dark:bg-cyan-400"
-                      : "w-3 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600"
-                  }`}
-                />
-              ))}
+          {/* Interactive Project Switcher / Quick-Jump List */}
+          <div className="mt-7 pt-5 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Quick Jump
+              </span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                {activeIndex + 1} / {projects.length}
+              </span>
             </div>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
-              {activeIndex + 1} / {projects.length}
-            </span>
+            <div className="space-y-1">
+              {projects.map((proj, idx) => {
+                const isCurrent = idx === activeIndex;
+                return (
+                  <button
+                    key={proj.title}
+                    type="button"
+                    onClick={() => scrollToProject(idx)}
+                    className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-all duration-200 cursor-pointer border-l-2 ${
+                      isCurrent
+                        ? "border-cyan-600 dark:border-cyan-400 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white font-semibold shadow-2xs"
+                        : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/40"
+                    }`}
+                  >
+                    <span
+                      className={`text-[11px] font-bold tabular-nums shrink-0 ${
+                        isCurrent ? "text-cyan-600 dark:text-cyan-400" : "text-slate-400 dark:text-slate-500"
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-xs truncate">{proj.title}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-3">
             Click any panel to inspect screenshots
           </p>
         </div>
@@ -353,34 +369,44 @@ export default function Projects() {
                 data-project-index={index}
                 className="min-h-[68vh] flex flex-col justify-center"
               >
-                <div
-                  className={`bg-white dark:bg-slate-900 rounded-3xl border p-2.5 transition-all duration-500 ${
-                    isFocused
-                      ? "border-cyan-500/40 shadow-lg dark:shadow-black/40 opacity-100"
-                      : "border-slate-200 dark:border-slate-800 shadow-xs opacity-55 hover:opacity-95"
-                  }`}
-                >
-                  {/* Minimal Window Chrome */}
-                  <div className="flex items-center justify-between px-2.5 pb-2.5 mb-2 border-b border-slate-200/70 dark:border-slate-800/70">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                    </div>
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-xs">
-                      {panelLabel}
-                    </span>
-                    <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 tabular-nums">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <ProjectMediaViewer
-                    project={project}
-                    onOpenLightbox={handleOpenLightbox}
-                    aspectClass="aspect-[16/10]"
-                    imgPadding="p-0"
+                <div className="relative">
+                  {/* Subtle Ambient Glow Behind Active Panel */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-cyan-500/20 via-sky-500/10 to-indigo-500/20 blur-2xl transition-opacity duration-500 ${
+                      isFocused ? "opacity-100" : "opacity-0"
+                    }`}
                   />
+
+                  <div
+                    className={`relative bg-white dark:bg-slate-900 rounded-3xl border p-2.5 transition-all duration-500 ${
+                      isFocused
+                        ? "border-cyan-500/40 shadow-lg dark:shadow-black/40 opacity-100"
+                        : "border-slate-200 dark:border-slate-800 shadow-xs opacity-55 hover:opacity-95"
+                    }`}
+                  >
+                    {/* Minimal Window Chrome */}
+                    <div className="flex items-center justify-between px-2.5 pb-2.5 mb-2 border-b border-slate-200/70 dark:border-slate-800/70">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                      </div>
+                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-xs">
+                        {panelLabel}
+                      </span>
+                      <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <ProjectMediaViewer
+                      project={project}
+                      onOpenLightbox={handleOpenLightbox}
+                      aspectClass="aspect-[16/10]"
+                      imgPadding="p-0"
+                    />
+                  </div>
                 </div>
               </div>
             );
@@ -395,7 +421,7 @@ export default function Projects() {
         initialIndex={lightbox.initialIndex}
         title={lightbox.title}
         onClose={() => setLightbox({ isOpen: false, images: [], initialIndex: 0, title: "" })}
-        maxWidth="max-w-4xl"
+        maxWidth="max-w-6xl"
       />
     </div>
   );

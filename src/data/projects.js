@@ -33,12 +33,11 @@ export const projects = [
     statusLabel: "VMware Local Lab",
     isCarousel: true,
     carouselImages: [
-      "/images/siem-lab/1-splunk-ubuntu-server.png",
-      "/images/siem-lab/2-kali-hydra-smb-attack.jpg",
-      "/images/siem-lab/3-splunk-eventcode-4625.jpg",
-      "/images/siem-lab/4-splunk-logon-stats.png",
-      "/images/siem-lab/5-splunk-soc-alert-setup.png",
-      "/images/siem-lab/6-splunk-alert-triggered.jpg",
+      "/images/Screenshot 2026-11-28 003019.png",
+      "/images/Screenshot 2026-11-28 003039.png",
+      "/images/Screenshot 2026-11-28 003202.png",
+      "/images/Screenshot 2026-11-28 003252.png",
+      "/images/Screenshot 2026-11-28 011249.png"
     ],
   },
   {
