@@ -95,6 +95,8 @@ function ProjectMediaViewer({ project, onOpenLightbox, aspectClass = "aspect-vid
 }
 
 function ProjectActions({ githubUrl, liveUrl, statusLabel }) {
+  if (!githubUrl && !liveUrl && !statusLabel) return null;
+
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       {githubUrl ? (
@@ -107,11 +109,11 @@ function ProjectActions({ githubUrl, liveUrl, statusLabel }) {
           <GithubIcon className="w-4 h-4" />
           GitHub Repository
         </a>
-      ) : (
+      ) : statusLabel ? (
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400 italic">
-          {statusLabel || "Internal Repo"}
+          {statusLabel}
         </span>
-      )}
+      ) : null}
 
       {liveUrl && (
         <a
