@@ -6,7 +6,7 @@ export const projects = [
       "A full-stack, enterprise-grade dental practice management platform. Designed specifically for modern dental practices, it bridges clinical operations and patient engagement into a single secure, intuitive ecosystem.",
     stack: "React | TypeScript | Tailwind CSS | Express | PostgreSQL | Groq SDK",
     tags: ["React", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Groq SDK"],
-    githubUrl: "https://github.com/nerfedelmo/SmileCheck-System",
+    githubUrl: null,
     liveUrl: "https://smile-check-system-rouge.vercel.app/",
     isCarousel: true,
     carouselImages: [
