@@ -9,6 +9,15 @@ export const activities = [
     tags: ["AppSec", "Pentesting", "OWASP"],
   },
   {
+    title: "Certified Red Team Analyst (CRTA)",
+    issuer: "CyberWarfare Labs\nCertificate ID: 6b156d21c931387107c510ef",
+    date: "08/2026",
+    thumbnail: "/images/certificates/JoshuaManansala_CRTA.png",
+    badgeUrl: "https://labs.cyberwarfare.live/credential/achievement/6b156d21c931387107c510ef",
+    isCarousel: false,
+    tags: ["Red Teaming", "AD Exploitation", "Network Pivoting"],
+  },
+  {
     title: "Cisco CTF Competition 2026",
     issuer: "1st Place · Cisco Capture-The-Flag Competition @ Holy Angel University",
     date: "01/2026",
