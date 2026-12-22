@@ -40,6 +40,16 @@ export const activities = [
     tags: ["DEVCON", "Penetration Testing", "Deep Dive", "Cyber Risk"],
   },
   {
+    title: "Central Luzon Capture-The-Flag 2026",
+    issuer: "DICT Region 3 and Holy Angel University CTF Competition",
+    date: "06/2026",
+    thumbnail: "/images/certificates/JOSHUA N. MANANSALA_signed.png",
+    badgeUrl: null,
+    isCarousel: false,
+    theme: "Isang Dekadang  Digital: Konektado sa Puso at Serbisyo",
+    tags: ["General Skills", "Forensics", "Cryptography", "Web Exploitation", "CTF"],
+  },
+  {
     title: "Cisco CTF Competition 2026",
     issuer: "1st Place · Cisco Capture-The-Flag Competition @ Holy Angel University",
     date: "01/2026",
